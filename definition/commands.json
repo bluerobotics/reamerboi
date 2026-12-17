@@ -1,0 +1,91 @@
+{
+    "home": {
+        "device": "reamerboi",
+        "target": "device",
+        "description": "Powers Z, drives up to the home proximity sensor and zeros where it triggers (backing off first if it's already on). Errors if homing torque is reached before the sensor. Clears Z faults. Needed after power-up or any time Z was idled.",
+        "params": [],
+        "returns": ["done", "error"]
+    },
+    "move_z": {
+        "device": "reamerboi",
+        "target": "device",
+        "description": "Moves Z to an absolute position from 0 (top hard stop) to 210 mm (down).",
+        "params": [
+            { "parameter": "position", "unit": "mm", "type": "float" },
+            { "parameter": "speed", "unit": "mm/s", "type": "float" }
+        ],
+        "returns": ["done", "error"]
+    },
+    "jog_z": {
+        "device": "reamerboi",
+        "target": "device",
+        "description": "Moves Z by a relative distance (positive is down), clamped to 0 to 210 mm. Used by the panel's jog buttons.",
+        "params": [
+            { "parameter": "distance", "unit": "mm", "type": "float" },
+            { "parameter": "speed", "unit": "mm/s", "type": "float" }
+        ],
+        "returns": ["done", "error"]
+    },
+    "drill": {
+        "device": "reamerboi",
+        "target": "device",
+        "description": "Feeds from the current Z down to absolute end_z and back to the starting Z, both at the feed speed. Optional dwell at the bottom. Spindle must already be running.",
+        "params": [
+            { "parameter": "end_z", "unit": "mm", "type": "float" },
+            { "parameter": "feed", "unit": "mm/s", "type": "float" },
+            { "parameter": "dwell", "unit": "s", "type": "float", "optional": true }
+        ],
+        "returns": ["done", "error"]
+    },
+    "spindle_on": {
+        "device": "reamerboi",
+        "target": "device",
+        "description": "Powers up the spindle motor if idle, starts it and finishes once it reaches speed.",
+        "params": [
+            { "parameter": "rpm", "unit": "rpm", "type": "float" }
+        ],
+        "returns": ["done", "error"]
+    },
+    "spindle_off": {
+        "device": "reamerboi",
+        "target": "device",
+        "description": "Ramps the spindle down, then de-energizes (idles) the spindle motor.",
+        "params": [],
+        "returns": ["done", "error"]
+    },
+    "idle_z": {
+        "device": "reamerboi",
+        "target": "device",
+        "description": "De-energizes the Z motor. Z can sag down to ~215 mm while idle, so its position becomes unknown until the next home.",
+        "params": [],
+        "returns": ["done", "error"]
+    },
+    "pause": {
+        "device": "reamerboi",
+        "target": "device",
+        "description": "Feed hold: stops Z (or freezes the dwell). Spindle keeps running. Sent by the app's Hold button.",
+        "params": [],
+        "wait_for_done": false
+    },
+    "resume": {
+        "device": "reamerboi",
+        "target": "device",
+        "description": "Continues a paused move or dwell. Sent by the app's Run button after a hold.",
+        "params": [],
+        "wait_for_done": false
+    },
+    "reset": {
+        "device": "reamerboi",
+        "target": "device",
+        "description": "Stops motion and clears a fault (motors are disabled if faulted, so home again). Also clears a light curtain e-stop once the curtain is clear (Z stays homed). Sent by the app's Reset button.",
+        "params": [],
+        "returns": ["done", "error"]
+    },
+    "disable": {
+        "device": "reamerboi",
+        "target": "device",
+        "description": "Stops everything and disables both motors. Home again before moving.",
+        "params": [],
+        "returns": ["done", "error"]
+    }
+}

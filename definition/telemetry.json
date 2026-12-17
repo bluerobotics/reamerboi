@@ -1,0 +1,66 @@
+{
+    "state": {
+        "type": "string",
+        "default": "idle",
+        "help": "idle, homing, moving, feeding, dwelling, retracting, paused, fault or estop (light curtain tripped; clear it and reset)"
+    },
+    "homed": {
+        "type": "int",
+        "default": 0,
+        "map": { "0": "unknown", "1": "homed" },
+        "help": "0 means the Z position is unknown (power-up, idled, disabled or faulted) and z_pos can't be trusted"
+    },
+    "z_enabled": {
+        "type": "int",
+        "default": 0,
+        "map": { "0": "idle", "1": "powered" },
+        "help": "Z motor enable state"
+    },
+    "home_sensor": {
+        "type": "int",
+        "default": 0,
+        "map": { "0": "clear", "1": "detected" },
+        "help": "Z home proximity sensor (DI-6)"
+    },
+    "light_curtain": {
+        "type": "int",
+        "default": 0,
+        "map": { "0": "blocked", "1": "clear" },
+        "help": "Safety light curtain (DI-7). Blocked also reads if the curtain is unpowered or its signal wire is broken"
+    },
+    "z_pos": {
+        "type": "float",
+        "default": 0.0,
+        "unit": "mm",
+        "precision": 2,
+        "help": "Commanded Z position, positive is down from home"
+    },
+    "z_torque": {
+        "type": "float",
+        "default": 0.0,
+        "unit": "%",
+        "precision": 1,
+        "help": "Z motor torque from HLFB"
+    },
+    "spindle_rpm": {
+        "type": "float",
+        "default": 0.0,
+        "unit": "rpm",
+        "precision": 0,
+        "help": "Commanded spindle speed"
+    },
+    "spindle_torque": {
+        "type": "float",
+        "default": 0.0,
+        "unit": "%",
+        "precision": 1,
+        "help": "Spindle motor torque from HLFB"
+    },
+    "loop_ms": {
+        "type": "float",
+        "default": 0.0,
+        "unit": "ms",
+        "precision": 2,
+        "help": "Longest firmware loop pass in the last 100 ms = worst-case delay before the light curtain is noticed. Should be well under 1 ms"
+    }
+}

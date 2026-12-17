@@ -1,0 +1,37 @@
+# ReamerBoi - one-button job
+# Operator: load the part, keep hands clear, press Run.
+#
+# To change the job, edit these numbers below:
+#   spindle_on <rpm>
+#   move_z     <approach Z just above the part, mm> <rapid speed, mm/s>
+#   drill      <final Z, mm> <feed speed, mm/s>
+# Z is absolute: 0 = top hard stop, 210 = lowest allowed.
+# Homing every run means it works even if Z was idled or sagged
+reamerboi.home
+queue_for_logging
+    reamerboi.z_pos
+    reamerboi.z_torque
+    reamerboi.spindle_rpm
+    reamerboi.spindle_torque
+start_logging "<date>-<time> reamerboi.csv" reamerboi
+
+# T200/x: position = 100
+# T500/x: position = 50
+reamerboi.move_z 120 150
+
+# T200/x: rpm = 1600
+# T500/x: rpm = 1000
+reamerboi.spindle_on 1600
+
+# T200: end_z = 160, feed = 11
+# T200x: end_z = 170, feed = 11
+# T500: end_z = 120, feed = 6.5
+# T500x: end_z = 130, feed = 6.5
+reamerboi.drill 140 2
+
+reamerboi.spindle_off
+# 2 mm leaves room for the next run's home to get up to speed before reaching the stop.
+reamerboi.move_z 2 150
+
+
+stop_logging

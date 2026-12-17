@@ -1,0 +1,31 @@
+# ReamerBoi profile: T200
+# Operator: open this profile, load the part, keep hands clear, press Run.
+#
+#   Approach Z      100 mm     (rapid at 80 mm/s, just above the part)
+#   Spindle speed   3000 rpm
+#   Drill end Z     160 mm
+#   Feed speed      50 mm/s    (down and back up)
+#
+# To make a new profile: copy this file, rename it, and change the numbers on the
+# move_z, spindle_on and drill lines (keep the header above in sync).
+# Z is absolute: 0 = top hard stop, 210 = lowest allowed.
+
+# Homing every run means it works even if Z was idled or sagged
+reamerboi.home
+
+queue_for_logging
+    reamerboi.z_pos
+    reamerboi.z_torque
+    reamerboi.spindle_rpm
+    reamerboi.spindle_torque
+start_logging "<date>-<time> T200.csv" reamerboi
+
+reamerboi.move_z 100 80
+reamerboi.spindle_on 3000
+reamerboi.drill 160 50
+reamerboi.spindle_off
+
+# 2 mm leaves room for the next run's home to get up to speed before reaching the stop.
+reamerboi.move_z 2 80
+
+stop_logging
