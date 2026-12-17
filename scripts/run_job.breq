@@ -15,19 +15,13 @@ queue_for_logging
     reamerboi.spindle_torque
 start_logging "<date>-<time> reamerboi.csv" reamerboi
 
-# T200/x: position = 100
-# T500/x: position = 50
-reamerboi.move_z 120 150
 
-# T200/x: rpm = 1600
-# T500/x: rpm = 1000
-reamerboi.spindle_on 1600
+reamerboi.move_z 165 150
 
-# T200: end_z = 160, feed = 11
-# T200x: end_z = 170, feed = 11
-# T500: end_z = 120, feed = 6.5
-# T500x: end_z = 130, feed = 6.5
-reamerboi.drill 140 2
+# T200X RPM 1600
+reamerboi.spindle_on 1000
+
+reamerboi.drill  190 4
 
 reamerboi.spindle_off
 # 2 mm leaves room for the next run's home to get up to speed before reaching the stop.
